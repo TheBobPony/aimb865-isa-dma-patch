@@ -1,0 +1,11 @@
+PNPDUMP.COM - read what the BIOS actually configured in ISA PnP cards
+
+  PNPDUMP > PD.TXT        read only: card number(s), read port, card ID +
+                          resource list (which IRQs/DMAs the card offers),
+                          and the IRQ/DMA/IO registers of logical devices 0-3
+  PNPDUMP 5 > PD5.TXT     same, then sets 16-bit DMA (reg 75h) = 5 on the
+                          first card found and reads it back
+
+Run both in plain DOS after a fresh boot, in that order, then without
+rebooting:  DMA16 > D16C.TXT
+A reboot resets the card to the BIOS's choice.

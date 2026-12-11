@@ -1,0 +1,17 @@
+DMA16.COM - which bytes does 16-bit ISA DMA actually deliver?
+
+Plain DOS, no EMM386, ~200 KB free conventional memory, patched BIOS (or after
+pcicmd 0 1f 0 90 5475). SB16 configured by PnP (as after boot / DIAGNOSE).
+
+  DMA16 > D16.TXT
+
+It records 256 samples of silence with the card's inputs switched off
+(restored afterwards), once over the 16-bit DMA channel and once over the
+8-bit one, into memory pre-filled with A5. Send D16.TXT.
+
+Reading it:
+  16-bit words around 0000/FFFF (e.g. 0001 FFFE 0000)  -> 16-bit path OK
+  both bytes equal (0101 FEFE FDFD ...)               -> only one byte lane works
+  bytes swapped (0100 FEFF ...)                        -> byte lanes swapped
+  data at +4000h instead of +8000h                     -> word address not shifted
+  remaining words 00FF, nothing changed                -> 16-bit DMA never runs

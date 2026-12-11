@@ -1,0 +1,5 @@
+*.BIN
+*.bin
+*.ROM
+*.rom
+__pycache__/

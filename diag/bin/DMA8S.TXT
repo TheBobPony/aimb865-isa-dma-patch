@@ -1,0 +1,14 @@
+DMA8S.COM - try ISA bridge timings to fix doubled bytes in 16-bit playback
+
+Plain DOS after a fresh boot (patched BIOS):
+  DMA8S > D8S.TXT
+
+For each line it sets one combination, then plays 256 samples of silence
+16-bit (P16) and 8-bit (P8) and shows how many bytes the DMA controller moved:
+  W83628 reg 40h  ISA I/O recovery time (4D = BIOS value, 7F = longest,
+                  0D = standard 3.5 clocks)
+  W83628 reg 70h  bits 5:4 AD stepping (00 none, 10 = 2-step, 20 = 4-step)
+  ICH5 DCB        DMA collection buffer on/off (GEN_CNTL bit 2)
+Correct: P16 b=01FF (512 bytes), P8 b=02FF (256 bytes).
+P16 b=02FF means the card got every byte twice (the static).
+All values are restored at the end; a reboot also restores them.

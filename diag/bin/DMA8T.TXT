@@ -1,0 +1,6 @@
+DMA8T.COM - second sweep: faster ISA clock (W83628 reg 40h bit 7 = PCICLK/3)
+
+Plain DOS after a fresh boot:   DMA8T > D8T.TXT
+Same output as DMA8S, but 16-bit playback runs 3 times per line.
+40=8D / CD = ISA clock 11 MHz instead of 8.3 MHz. If the PC hangs on one of
+those lines, just reboot (nothing is saved) and tell me the last line shown.

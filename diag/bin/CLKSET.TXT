@@ -1,0 +1,13 @@
+CLKSET.COM - runtime CPU bus clock test (Cypress CY28405, AIMB-865)
+
+  CLKSET            show the clock chip state and the measured CPU clock
+  CLKSET 110        ramp the bus clock to 110 MHz in 1 MHz steps (101-125 allowed)
+  CLKSET 133        switch to the chip's 133.3 MHz setting
+  CLKSET 100        back to normal (100 MHz, pin setting)
+  add K             keep the setting over a warm reboot (Ctrl+Alt+Del), e.g. to
+                    boot Memtest86+ at that clock:  CLKSET 120 K
+
+Power off always restores 100 MHz. RAM (BIOS "266") scales with the bus:
+110 -> DDR293, 120 -> DDR320, 125 -> DDR333, 133 -> DDR355.
+The chipset stays in FSB400 mode (BSEL), so higher settings overclock it.
+PCI 33 / AGP 66 MHz stay fixed. If it hangs: power off, nothing is saved.

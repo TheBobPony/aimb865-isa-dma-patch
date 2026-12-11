@@ -1,0 +1,6 @@
+# only for the verification / exploration tools; tools/build.py needs no packages
+capstone>=5
+unicorn>=2
+keystone-engine>=0.9   # only for rebuilding the DOS diag tools (diag/src)
+numpy                  # only for tools/mklogo.py
+pillow                 # only for tools/mklogo.py

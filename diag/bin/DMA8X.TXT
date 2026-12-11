@@ -1,0 +1,14 @@
+DMA8X.COM - does 16-bit sound over 8-bit DMA move the right number of bytes?
+
+Plain DOS after a fresh boot (patched BIOS, card as the BIOS set it: DMA 3 + 1):
+  DMA8X > D8X.TXT
+For other channels: DMA8X <a> <b>   (default 1 3)
+
+Both channels get a 1024-byte DMA window; the remaining count afterwards
+shows how many bytes really moved on each:
+  03FF = channel not used   01FF = 512 bytes (right for 16-bit)
+  02FF = 256 bytes (right for 8-bit)
+  01FE / 0200 etc. = one byte too many / too few
+The R16 dump shows 16-bit silence: pairs like "FD FF 00 00 03 00" are
+correctly aligned; "00 FD FF 00 00 03" means shifted by one byte.
+Inputs are muted during the test and restored afterwards.

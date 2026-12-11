@@ -1,0 +1,24 @@
+SBTEST.COM 1.1 - does the SB16's IRQ / DMA request reach the chipset?
+
+usage:  SBTEST [irq] [dma]      e.g.  SBTEST 5 1
+  irq = 2/9, 5, 7 or 10; dma = 0, 1 or 3 (8-bit). Written to the SB16
+  mixer registers 80h/81h first ("Mixer after set" shows if it stuck).
+  Without arguments the card's current setting is used.
+
+Plain DOS, no EMM386. BIOS: IRQ 5, DMA 1, DMA 5 = Reserved (ISA DMA patch
+BIOS), so DMA 1 is routed to PC/PCI and DMA 0/3 stay on LPC.
+
+Run, after a fresh boot:
+  SBTEST 7 1 > SB3.TXT      known-good IRQ 7, DMA 1 (PC/PCI)
+  SBTEST 5 1 > SB4.TXT      IRQ 5, DMA 1
+  PCPCI B
+  SBTEST 7 1 > SB5.TXT      same, with REQ5#/GNT5# switched to PC/PCI
+Send SB3/SB4/SB5.TXT.
+
+What the lines mean:
+  Mixer 80h: 01=IRQ2/9 02=IRQ5 04=IRQ7 08=IRQ10 (upper bits ignored)
+  Mixer 81h: 01=DMA0 02=DMA1 08=DMA3 20=DMA5 40=DMA6 80=DMA7
+  after F2h: mixer 82h bit 0 = card raised its IRQ;
+             PIC1 IRR 20 = IRQ5 arrived, 80 = IRQ7 arrived (01/02 = timer/kbd)
+  8237 status: high nibble = request seen (20 = DMA1), low = transfer done (02 = DMA1)
+  remaining count FFFF = transfer completed, 00FF = nothing moved.

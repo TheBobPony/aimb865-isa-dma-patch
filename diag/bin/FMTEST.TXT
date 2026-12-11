@@ -1,0 +1,7 @@
+FMTEST.COM - why is FM (synthesized music) silent?
+
+Plain DOS after a fresh boot, card configured by the BIOS (as for DIAGNOSE):
+  FMTEST > FM.TXT          detect FM at 388h / 220h / 228h, mixer dump, 1 s test note
+  FMTEST V > FMV.TXT       same, but first sets FM volume (mixer 34h/35h) to E0
+  PNPDUMP > AWE.TXT        what the BIOS assigned (LDN 0 regs 60-65 = 220 / 330 / 388)
+Note whether you hear the test note in each run.

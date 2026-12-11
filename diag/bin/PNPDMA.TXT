@@ -1,0 +1,17 @@
+PNPDMA.COM - give the PnP Sound Blaster 16 a 16-bit DMA channel without CTCM
+
+  PNPDMA 5          set 16-bit DMA = 5, keep the BIOS's 8-bit DMA and IRQ
+  PNPDMA 5 1 5      16-bit DMA 5, 8-bit DMA 1, IRQ 5
+  PNPDMA 5 3 7 2    same, for a card with PnP CSN 2 instead of 1
+
+It talks to the card through the ISA PnP ports (279h / A79h): wakes the card,
+deactivates the audio device, writes the DMA/IRQ, re-activates it. The SB16
+mixer 80h/81h lines before/after show what the card now uses
+(81h: 01=DMA0 02=DMA1 08=DMA3 20=DMA5 40=DMA6 80=DMA7).
+The setting lasts until the next reset / power-off.
+
+Test sequence (plain DOS, patched BIOS):
+  PNPDMA 5 > P.TXT
+  DMA16 > D16B.TXT
+  SET BLASTER=A220 I7 D3 H5 P330 T6      (I/D = what mixer 80h/81h show)
+  then DIAGNOSE (manual settings, don't let it reconfigure) / your game

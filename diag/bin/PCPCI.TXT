@@ -1,0 +1,17 @@
+PCPCI.COM - test the ICH5 PC/PCI request/grant pair for the W83628/W83629 ISA bridge
+
+Plain DOS, no EMM386. BIOS: IRQ 5, DMA 1, DMA 5 = Reserved (ISA DMA patch BIOS).
+Remove PCI add-in cards for this test if you can (see note).
+
+1. PCPCI > STATE.TXT       report only (also dumps the hidden W83628 config space)
+2. PCPCI B                 switch ICH5 REQ5#/GNT5# to PC/PCI REQB#/GNTB# (GEN_CNTL bit 25)
+3. DIAGNOSE                Creative test, IRQ 5 (or 7), DMA 1, high DMA 5
+   If IRQ 5 still fails:  PCPCI E   (enables all IRQs/DRQs in the W83628), then DIAGNOSE again
+4. PCPCI A                 switch back (or just reboot; nothing is saved)
+
+Send STATE.TXT and what DIAGNOSE says after step 2/3.
+
+Note: with B, REQ5#/GNT5# can no longer serve a PCI bus-master card. If a
+PCI card wired to that pair is installed it may stop working until reboot.
+
+PCPCI 1.1 adds:  PCPCI D   clear GEN_CNTL bit 2 (ICH5 DMA Collection Buffer off), for the 16-bit DMA test.
